@@ -1,0 +1,58 @@
+:root {
+  color-scheme: dark;
+  background: #101412;
+  color: #a9f5c8;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+
+.clock {
+  display: block;
+  font-family: 'Consolas', 'DejaVu Sans Mono', monospace;
+  font-size: min(1.9vw, 2rem);
+  line-height: 1;
+  white-space: pre;
+}
+
+.row {
+  display: grid;
+}
+
+.previous,
+.next {
+  grid-area: 1 / 1;
+  animation-duration: 1ms;
+  animation-timing-function: step-end;
+  animation-delay: calc((var(--row) + 1) * 90ms);
+  animation-fill-mode: forwards;
+}
+
+.previous {
+  animation-name: hide-row;
+}
+
+.next {
+  visibility: hidden;
+  animation-name: show-row;
+}
+
+@keyframes hide-row {
+  to { visibility: hidden; }
+}
+
+@keyframes show-row {
+  to { visibility: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .previous { display: none; }
+  .next { animation: none; visibility: visible; }
+}
