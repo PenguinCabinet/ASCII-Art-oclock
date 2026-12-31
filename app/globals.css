@@ -15,35 +15,9 @@ main {
 }
 
 .clock {
-  display: flex;
-  gap: 1ch;
+  margin: 0;
   font-family: 'Consolas', 'DejaVu Sans Mono', monospace;
   font-size: min(1.9vw, 2rem);
   line-height: 1;
   white-space: pre;
-}
-
-.digit-window {
-  display: block;
-  height: 5em;
-  overflow: hidden;
-}
-
-.digit-roll,
-.digit-roll > span {
-  display: block;
-}
-
-.digit-roll {
-  animation: roll-up 460ms ease-in-out both;
-}
-
-@keyframes roll-up {
-  from { transform: translateY(0); }
-  to { transform: translateY(-50%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .digit-roll { animation: none; }
-  .outgoing { display: none; }
 }

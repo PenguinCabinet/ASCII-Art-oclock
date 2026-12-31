@@ -1,7 +1,32 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { clockGlyphs, formatClock } from '../lib/clock.mjs';
+import { clockHeight, clockText, formatClock } from '../lib/clock.mjs';
+
+function ClockText({ previous, current }) {
+  const [offset, setOffset] = useState(0);
+
+  useEffect(() => {
+    if (previous === current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setOffset(clockHeight);
+      return;
+    }
+
+    const start = performance.now();
+    let request;
+    function advance(now) {
+      const row = Math.min(clockHeight, Math.floor((now - start) / 92));
+      setOffset(Math.max(0, row));
+      if (row < clockHeight) request = requestAnimationFrame(advance);
+    }
+
+    request = requestAnimationFrame(advance);
+    return () => cancelAnimationFrame(request);
+  }, [previous, current]);
+
+  return <pre className="clock" aria-label={current}>{clockText(previous, current, offset)}</pre>;
+}
 
 export default function Clock({ preview }) {
   const [frame, setFrame] = useState(null);
@@ -27,21 +52,13 @@ export default function Clock({ preview }) {
   const display = preview ?? frame;
   if (!display) return null;
 
-  const previousGlyphs = clockGlyphs(display.previous);
   return (
     <main>
-      <time className="clock" aria-label={display.current} key={`${display.previous}/${display.current}`}>
-        {clockGlyphs(display.current).map((glyph, index) => (
-          <span className="digit-window" aria-hidden="true" key={index}>
-            {previousGlyphs[index] === glyph ? glyph : (
-              <span className="digit-roll">
-                <span className="outgoing">{previousGlyphs[index]}</span>
-                <span>{glyph}</span>
-              </span>
-            )}
-          </span>
-        ))}
-      </time>
+      <ClockText
+        key={`${display.previous}/${display.current}`}
+        previous={display.previous}
+        current={display.current}
+      />
     </main>
   );
 }
