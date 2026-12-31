@@ -15,44 +15,35 @@ main {
 }
 
 .clock {
-  display: block;
+  display: flex;
+  gap: 1ch;
   font-family: 'Consolas', 'DejaVu Sans Mono', monospace;
   font-size: min(1.9vw, 2rem);
   line-height: 1;
   white-space: pre;
 }
 
-.row {
-  display: grid;
+.digit-window {
+  display: block;
+  height: 5em;
+  overflow: hidden;
 }
 
-.previous,
-.next {
-  grid-area: 1 / 1;
-  animation-duration: 1ms;
-  animation-timing-function: step-end;
-  animation-delay: calc((var(--row) + 1) * 90ms);
-  animation-fill-mode: forwards;
+.digit-roll,
+.digit-roll > span {
+  display: block;
 }
 
-.previous {
-  animation-name: hide-row;
+.digit-roll {
+  animation: roll-up 460ms ease-in-out both;
 }
 
-.next {
-  visibility: hidden;
-  animation-name: show-row;
-}
-
-@keyframes hide-row {
-  to { visibility: hidden; }
-}
-
-@keyframes show-row {
-  to { visibility: visible; }
+@keyframes roll-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .previous { display: none; }
-  .next { animation: none; visibility: visible; }
+  .digit-roll { animation: none; }
+  .outgoing { display: none; }
 }

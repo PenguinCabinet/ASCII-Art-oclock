@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { clockRows, formatClock } from '../lib/clock.mjs';
+import { clockGlyphs, formatClock } from '../lib/clock.mjs';
 
 export default function Clock({ preview }) {
   const [frame, setFrame] = useState(null);
@@ -27,17 +27,17 @@ export default function Clock({ preview }) {
   const display = preview ?? frame;
   if (!display) return null;
 
-  const previousRows = clockRows(display.previous);
+  const previousGlyphs = clockGlyphs(display.previous);
   return (
     <main>
       <time className="clock" aria-label={display.current} key={`${display.previous}/${display.current}`}>
-        {clockRows(display.current).map((row, index) => (
-          <span className="row" aria-hidden="true" key={index} style={{ '--row': index }}>
-            {previousRows[index] === row ? row : (
-              <>
-                <span className="previous">{previousRows[index]}</span>
-                <span className="next">{row}</span>
-              </>
+        {clockGlyphs(display.current).map((glyph, index) => (
+          <span className="digit-window" aria-hidden="true" key={index}>
+            {previousGlyphs[index] === glyph ? glyph : (
+              <span className="digit-roll">
+                <span className="outgoing">{previousGlyphs[index]}</span>
+                <span>{glyph}</span>
+              </span>
             )}
           </span>
         ))}
