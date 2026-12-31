@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { clockHeight, clockText, formatClock } from '../lib/clock.mjs';
+import { clockHeight, clockText, formatClock, parsePreview } from '../lib/clock.mjs';
 
 function ClockText({ previous, current }) {
   const [offset, setOffset] = useState(0);
@@ -28,11 +28,16 @@ function ClockText({ previous, current }) {
   return <pre className="clock" aria-label={current}>{clockText(previous, current, offset)}</pre>;
 }
 
-export default function Clock({ preview }) {
+export default function Clock() {
   const [frame, setFrame] = useState(null);
 
   useEffect(() => {
-    if (preview) return;
+    const params = new URLSearchParams(window.location.search);
+    const preview = parsePreview(params.get('from'), params.get('to'));
+    if (preview) {
+      setFrame(preview);
+      return;
+    }
 
     let timer;
     function tick() {
@@ -47,17 +52,16 @@ export default function Clock({ preview }) {
 
     tick();
     return () => clearTimeout(timer);
-  }, [preview]);
+  }, []);
 
-  const display = preview ?? frame;
-  if (!display) return null;
+  if (!frame) return null;
 
   return (
     <main>
       <ClockText
-        key={`${display.previous}/${display.current}`}
-        previous={display.previous}
-        current={display.current}
+        key={`${frame.previous}/${frame.current}`}
+        previous={frame.previous}
+        current={frame.current}
       />
     </main>
   );
