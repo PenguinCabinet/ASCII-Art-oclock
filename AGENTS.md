@@ -1,4 +1,4 @@
-# ASCII-oclock
+# ASCII-Art-o'clock
 このプロジェクトはASCIIアートを使った。デジタル時計です。
 
 表示フォーマットは下記のとおりです。
