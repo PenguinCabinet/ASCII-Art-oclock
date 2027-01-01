@@ -9,6 +9,7 @@ const clockFont = localFont({
 });
 
 export const metadata = { title: 'ASCII-oclock' };
+export const viewport = { viewportFit: 'cover' };
 
 export default function RootLayout({ children }) {
   return (
